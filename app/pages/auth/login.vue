@@ -24,7 +24,9 @@ async function onSubmit() {
 
 <template>
   <div class="min-h-screen bg-background">
-    <div class="mx-auto flex min-h-screen max-w-md flex-col justify-center px-6">
+    <div
+      class="mx-auto flex min-h-screen max-w-md flex-col justify-center px-6"
+    >
       <div class="rounded-xl border border-border bg-card p-6 shadow-sm">
         <h1 class="mb-1 font-heading text-xl font-semibold text-foreground">
           Sign in
@@ -35,12 +37,22 @@ async function onSubmit() {
 
         <form class="flex flex-col gap-4" @submit.prevent="onSubmit">
           <div class="flex flex-col gap-2">
-            <label class="text-sm font-medium text-foreground" for="email">Email</label>
-            <Input id="email" v-model="email" type="email" autocomplete="email" required />
+            <label class="text-sm font-medium text-foreground" for="email"
+              >Email</label
+            >
+            <Input
+              id="email"
+              v-model="email"
+              type="email"
+              autocomplete="email"
+              required
+            />
           </div>
 
           <div class="flex flex-col gap-2">
-            <label class="text-sm font-medium text-foreground" for="password">Password</label>
+            <label class="text-sm font-medium text-foreground" for="password"
+              >Password</label
+            >
             <Input
               id="password"
               v-model="password"
@@ -54,12 +66,6 @@ async function onSubmit() {
             {{ loading ? "Signing in..." : "Sign in" }}
           </Button>
         </form>
-
-        <div class="mt-4 text-sm text-muted-foreground">
-          <NuxtLink class="text-primary underline-offset-4 hover:underline" to="/auth/register">
-            Create an account
-          </NuxtLink>
-        </div>
       </div>
     </div>
   </div>

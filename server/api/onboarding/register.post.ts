@@ -12,9 +12,12 @@ const bodySchema = z.object({
   password: z.string().min(8),
   full_name: z.string().min(2),
   is_early_adopter: z.boolean().optional().default(false),
+  onboarding_key: z.string().optional().nullable(),
 });
 
 export default defineEventHandler(async (event) => {
+  const config = useRuntimeConfig();
+
   const raw = await readBody(event);
   const parsed = bodySchema.safeParse(raw);
 
@@ -23,6 +26,18 @@ export default defineEventHandler(async (event) => {
       statusCode: 400,
       statusMessage: "Invalid request body",
     });
+  }
+
+  const requiredInviteKey = config.onboardingInviteKey;
+  if (requiredInviteKey) {
+    const headerKey = getHeader(event, "x-onboarding-key");
+    const providedKey = headerKey || parsed.data.onboarding_key || undefined;
+    if (!providedKey || providedKey !== requiredInviteKey) {
+      throw createError({
+        statusCode: 404,
+        statusMessage: "Not found",
+      });
+    }
   }
 
   const {
